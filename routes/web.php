@@ -1,1 +1,31 @@
 <?php
+
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
+
+Route::view('/', 'account.welcome', ['title' => 'Paw & Shine'])->name('home');
+
+Route::middleware('guest')->group(function () {
+    Route::view('/login', 'auth.login')->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login')->name('login.store');
+    Route::view('/register', 'auth.register')->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1')->name('register.store');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
+
+    Route::middleware('role:customer')->group(function () {
+        Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+        Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+        Route::get('/profile/photo', [ProfileController::class, 'image'])->name('profile.image');
+        Route::patch('/profile/photo', [ProfileController::class, 'updateImage'])->name('profile.image.update');
+        Route::put('/profile/password', [ProfileController::class, 'password'])->name('profile.password');
+    });
+
+    Route::view('/admin', 'account.welcome', ['title' => 'Admin dashboard'])
+        ->middleware('role:admin')->name('admin.dashboard');
+});
