@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/paw-shine.css') }}">
     <script src="{{ asset('js/studio.js') }}" defer></script>
+    <script src="{{ asset('js/filter-results.js') }}" defer></script>
     @stack('head')
 </head>
 <body>
@@ -25,6 +26,8 @@
             @if(auth()->guest() || auth()->user()->isAdmin())
                 <div class="nav-links">
                     <x-nav-link route="home">Home</x-nav-link>
+                    <x-nav-link route="about">About</x-nav-link>
+                    <x-nav-link route="services.index">Services</x-nav-link>
                 </div>
                 <div class="nav-actions">
                     @guest
@@ -40,6 +43,8 @@
             @else
                 <div class="nav-links nav-links-account">
                     <x-nav-link route="home">Home</x-nav-link>
+                    <x-nav-link route="about">About</x-nav-link>
+                    <x-nav-link route="services.index">Services</x-nav-link>
                     <x-nav-link route="profile.edit">Profile</x-nav-link>
                 </div>
                 <div class="nav-actions">

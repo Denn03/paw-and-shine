@@ -3,9 +3,13 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'account.welcome', ['title' => 'Paw & Shine'])->name('home');
+Route::get('/', [PublicController::class, 'home'])->name('home');
+Route::view('/about', 'public.about')->name('about');
+Route::get('/services', [PublicController::class, 'services'])->name('services.index');
+Route::get('/services/{service}/image', [PublicController::class, 'image'])->name('services.image');
 
 Route::middleware('guest')->group(function () {
     Route::view('/login', 'auth.login')->name('login');
