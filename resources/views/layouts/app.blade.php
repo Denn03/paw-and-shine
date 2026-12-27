@@ -45,6 +45,7 @@
                     <x-nav-link route="home">Home</x-nav-link>
                     <x-nav-link route="about">About</x-nav-link>
                     <x-nav-link route="services.index">Services</x-nav-link>
+                    <x-nav-link route="pets.index" match="pets.*">My pets</x-nav-link>
                     <x-nav-link route="profile.edit">Profile</x-nav-link>
                 </div>
                 <div class="nav-actions">

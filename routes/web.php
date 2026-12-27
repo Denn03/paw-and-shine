@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PetController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
@@ -21,6 +22,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
+    Route::get('/pets/{pet}/image', [PetController::class, 'image'])->name('pets.image');
 
     Route::middleware('role:customer')->group(function () {
         Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -28,6 +30,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/profile/photo', [ProfileController::class, 'image'])->name('profile.image');
         Route::patch('/profile/photo', [ProfileController::class, 'updateImage'])->name('profile.image.update');
         Route::put('/profile/password', [ProfileController::class, 'password'])->name('profile.password');
+        Route::get('/pets/breeds/{species}', [PetController::class, 'breeds'])
+            ->whereIn('species', ['dog', 'cat'])->middleware('throttle:60,1')->name('pets.breeds');
+        Route::resource('pets', PetController::class);
     });
 
     Route::view('/admin', 'account.welcome', ['title' => 'Admin dashboard'])
