@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PetController;
@@ -33,6 +34,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/pets/breeds/{species}', [PetController::class, 'breeds'])
             ->whereIn('species', ['dog', 'cat'])->middleware('throttle:60,1')->name('pets.breeds');
         Route::resource('pets', PetController::class);
+
+        Route::get('/appointments/intervals', [AppointmentController::class, 'intervals'])->middleware('throttle:120,1')->name('appointments.intervals');
+        Route::post('/appointments/availability', [AppointmentController::class, 'availability'])->middleware('throttle:120,1')->name('appointments.availability');
+        Route::resource('appointments', AppointmentController::class)->only(['index', 'create', 'store', 'show']);
     });
 
     Route::view('/admin', 'account.welcome', ['title' => 'Admin dashboard'])

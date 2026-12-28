@@ -1,5 +1,9 @@
 @extends('layouts.app')
 @section('content')
+@php
+    $admin = auth()->user()?->isAdmin();
+    $bookUrl = $admin ? route('admin.dashboard') : route('appointments.create');
+@endphp
 <section class="home-hero">
     <div class="site-shell hero-grid">
         <div class="hero-content">
@@ -7,7 +11,8 @@
             <h1>Good hair days<br>for <em>good pets.</em></h1>
             <p class="hero-description">From a fresh bath to a full groom, give your pet a little extra care. Choose their services and book a visit that fits your day.</p>
             <div class="hero-actions">
-                <a class="btn btn-primary" href="{{ route('services.index') }}">Explore services</a>
+                <a class="btn btn-primary" href="{{ $bookUrl }}"><x-icon name="calendar3" /> {{ $admin ? 'Admin dashboard' : 'Book an appointment' }} <x-icon name="arrow-up-right" /></a>
+                <a class="btn btn-outline-primary" href="{{ route('services.index') }}">Explore services</a>
             </div>
         </div>
         <figure class="hero-figure">

@@ -56,5 +56,10 @@
             @endunless
         </section>
     </div>
+    <section class="surface panel mt-4">
+        <h2 class="h4 mb-3">Appointment history</h2>
+        <x-appointment-table :appointments="$appointments" :admin="$admin" />
+        <div class="pagination-wrap">{{ $appointments->links() }}</div>
+    </section>
 </div>
 @endsection

@@ -46,9 +46,11 @@
                     <x-nav-link route="about">About</x-nav-link>
                     <x-nav-link route="services.index">Services</x-nav-link>
                     <x-nav-link route="pets.index" match="pets.*">My pets</x-nav-link>
+                    <x-nav-link route="appointments.index" match="appointments.index,appointments.show">Appointments</x-nav-link>
                     <x-nav-link route="profile.edit">Profile</x-nav-link>
                 </div>
                 <div class="nav-actions">
+                    <a class="btn btn-primary" href="{{ route('appointments.create') }}"><x-icon name="calendar3" /> Book a visit</a>
                     <form method="post" action="{{ route('logout') }}">@csrf
                         <button class="nav-login signout" type="submit"><x-icon name="box-arrow-right" /> Log out</button>
                     </form>

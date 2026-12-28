@@ -21,4 +21,7 @@
         <span><x-icon name="clock" /> {{ $service->duration_minutes }} min</span>
         <strong>{{ \App\Support\Money::mmk($service->price) }}</strong>
     </div>
+    @unless(auth()->user()?->isAdmin())
+        <a class="service-link" href="{{ route('appointments.create', ['service' => $service->id]) }}">Book {{ $service->name }} <x-icon name="arrow-right" /></a>
+    @endunless
 </article>

@@ -71,6 +71,7 @@ class PetController extends Controller
                 default => null,
             },
             'breedSource' => $pet->species === 'cat' ? $cats->source() : DogBreeds::SOURCE,
+            'appointments' => $pet->appointments()->withDetails()->latest('appointment_date')->latest('start_time')->paginate(10),
         ]);
     }
 
