@@ -72,6 +72,38 @@ class AppointmentScheduler
         }, 5);
     }
 
+    public function update(Appointment $appointment, array $data): Appointment
+    {
+        $date = $appointment->appointment_date->toDateString();
+
+        return DB::transaction(function () use ($appointment, $date, $data) {
+            $this->lockDate($date);
+            $current = Appointment::query()->lockForUpdate()->findOrFail($appointment->id);
+
+            if (in_array($data['status'] ?? $current->status, Appointment::BLOCKING, true)
+                && ! in_array($current->status, Appointment::BLOCKING, true)) {
+                if (CarbonImmutable::parse($date.' '.$current->start_time)->isPast()) {
+                    throw ValidationException::withMessages(['status' => 'Only future appointments can be reopened.']);
+                }
+
+                $this->ensureFree($date, $current->start_time, $current->end_time, lock: true, except: $current->id, field: 'status');
+            }
+
+            $paymentStatus = $data['payment_status'] ?? $current->payment_status;
+            if ($paymentStatus === 'paid') {
+                $data['payment_received_on'] = $data['payment_received_on']
+                    ?? $current->payment_received_on?->toDateString()
+                    ?? ($current->payment_status === 'paid' ? null : now()->toDateString());
+            } else {
+                $data['payment_received_on'] = null;
+            }
+
+            $current->update($data);
+
+            return $current;
+        }, 5);
+    }
+
     private function selectedServices(array $ids, bool $lock = false): Collection
     {
         $query = Service::active()->whereKey(array_map('intval', $ids))->orderBy('id');

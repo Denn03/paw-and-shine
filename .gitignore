@@ -6,6 +6,7 @@
 /storage/*.key
 /storage/pail
 /vendor
+/paw_shine_demo_v2.sql
 .env
 .env.backup
 .env.production

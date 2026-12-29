@@ -1,3 +1,4 @@
+@php($adminWorkspace = request()->routeIs('admin.*') && auth()->user()?->isAdmin())
 <!doctype html>
 <html lang="en">
 <head>
@@ -9,12 +10,18 @@
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/paw-shine.css') }}">
+    @if($adminWorkspace)<link rel="stylesheet" href="{{ asset('css/admin.css') }}">@endif
     <script src="{{ asset('js/studio.js') }}" defer></script>
     <script src="{{ asset('js/filter-results.js') }}" defer></script>
+    @if($adminWorkspace)<script src="{{ asset('js/admin-list-actions.js') }}" defer></script>@endif
     @stack('head')
 </head>
-<body>
+<body @class(['admin-layout' => $adminWorkspace])>
 <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
+@if($adminWorkspace)
+    @include('admin.sidebar')
+    <div class="admin-body">
+@else
 <header class="site-header">
     <div class="site-shell header-inner">
         <a class="brand" href="{{ route('home') }}" aria-label="Paw and Shine home">
@@ -28,6 +35,7 @@
                     <x-nav-link route="home">Home</x-nav-link>
                     <x-nav-link route="about">About</x-nav-link>
                     <x-nav-link route="services.index">Services</x-nav-link>
+                    <x-nav-link route="contact">Contact</x-nav-link>
                 </div>
                 <div class="nav-actions">
                     @guest
@@ -43,11 +51,12 @@
             @else
                 <div class="nav-links nav-links-account">
                     <x-nav-link route="home">Home</x-nav-link>
-                    <x-nav-link route="about">About</x-nav-link>
-                    <x-nav-link route="services.index">Services</x-nav-link>
                     <x-nav-link route="pets.index" match="pets.*">My pets</x-nav-link>
+                    <x-nav-link route="services.index">Services</x-nav-link>
                     <x-nav-link route="appointments.index" match="appointments.index,appointments.show">Appointments</x-nav-link>
                     <x-nav-link route="profile.edit">Profile</x-nav-link>
+                    <x-nav-link route="about">About</x-nav-link>
+                    <x-nav-link route="contact">Contact</x-nav-link>
                 </div>
                 <div class="nav-actions">
                     <a class="btn btn-primary" href="{{ route('appointments.create') }}"><x-icon name="calendar3" /> Book a visit</a>
@@ -59,6 +68,7 @@
         </nav>
     </div>
 </header>
+@endif
 <main id="main">
     @if(session('success') || $errors->any())
         <div class="site-shell flash-shell">
@@ -78,8 +88,13 @@
 <footer class="site-footer">
     <div class="site-shell footer-inner">
         <div class="footer-brand"><x-brand-mark /><strong>Paw &amp; Shine</strong></div>
+        <nav aria-label="Footer navigation">
+            <a href="{{ route('privacy') }}">Privacy Policy</a>
+            <a href="{{ route('cookies') }}">Cookie Policy</a>
+        </nav>
         <small>Studio hours 09:00–18:00 Myanmar time</small>
     </div>
 </footer>
+@if($adminWorkspace)</div>@endif
 </body>
 </html>

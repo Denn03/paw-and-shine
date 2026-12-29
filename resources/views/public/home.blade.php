@@ -2,7 +2,7 @@
 @section('content')
 @php
     $admin = auth()->user()?->isAdmin();
-    $bookUrl = $admin ? route('admin.dashboard') : route('appointments.create');
+    $bookUrl = $admin ? route('admin.appointments.index') : route('appointments.create');
 @endphp
 <section class="home-hero">
     <div class="site-shell hero-grid">
@@ -11,7 +11,7 @@
             <h1>Good hair days<br>for <em>good pets.</em></h1>
             <p class="hero-description">From a fresh bath to a full groom, give your pet a little extra care. Choose their services and book a visit that fits your day.</p>
             <div class="hero-actions">
-                <a class="btn btn-primary" href="{{ $bookUrl }}"><x-icon name="calendar3" /> {{ $admin ? 'Admin dashboard' : 'Book an appointment' }} <x-icon name="arrow-up-right" /></a>
+                <a class="btn btn-primary" href="{{ $bookUrl }}"><x-icon name="calendar3" /> {{ $admin ? 'Manage appointments' : 'Book an appointment' }} <x-icon name="arrow-up-right" /></a>
                 <a class="btn btn-outline-primary" href="{{ route('services.index') }}">Explore services</a>
             </div>
         </div>
@@ -22,7 +22,7 @@
 </section>
 <section class="studio-details" aria-label="Studio information">
     <div class="site-shell detail-grid">
-        <div class="studio-detail"><span class="icon-tile tone-mint"><x-icon name="clock" /></span><div><strong>Studio hours</strong><span>09:00–18:00 Myanmar time</span></div></div>
+        <div class="studio-detail"><span class="icon-tile tone-mint"><x-icon name="clock" /></span><div><strong>Studio hours</strong><span>09:00–18:00 Myanmar time · <a href="{{ route('contact').'#studio-map' }}">Map</a></span></div></div>
         <div class="studio-detail"><span class="icon-tile tone-peach"><x-icon name="heart" /></span><div><strong>Care for dogs and cats</strong><span>Baths, trims and grooming add-ons</span></div></div>
         <div class="studio-detail"><span class="icon-tile tone-lavender"><x-icon name="calendar-check" /></span><div><strong>Flexible booking</strong><span>Choose a time that works for you</span></div></div>
     </div>
