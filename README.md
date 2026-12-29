@@ -61,15 +61,6 @@ php artisan serve --host=127.0.0.1 --port=8000
 
 Leave PowerShell running and open [Paw & Shine](http://127.0.0.1:8000). For the admin demo, open [Log in](http://127.0.0.1:8000/login) and sign in with the administrator account you created.
 
-## Run the tests
 
-Enable the PDO SQLite extension in the PHP CLI, then run `php artisan test` from the project folder. The test suite uses isolated SQLite databases, including a temporary database for concurrent booking tests.
 
-## One-minute demo in Burmese
 
-| အချိန် | ပြရမယ့်အပိုင်း | ပြောရန် |
-| --- | --- | --- |
-| ၀–၁၀ စက္ကန့် | Home → [routes/web.php](routes/web.php) | “Paw & Shine က Laravel နဲ့ MySQL သုံးထားတဲ့ grooming booking system ပါ။ Routes မှာ Customer နဲ့ Admin ဝင်ခွင့်ကို role အလိုက် ခွဲထားပါတယ်။” |
-| ၁၀–၂၃ စက္ကန့် | My pets → Add a pet → [DogBreeds.php](app/Services/DogBreeds.php), [CatBreeds.php](app/Services/CatBreeds.php) | “Dog ဒါမှမဟုတ် Cat ရွေးရင် Laravel က ပြင်ပ breed API ကို ခေါ်ပါတယ်။ API မရရင် အသင့်ပါစာရင်းနဲ့ ဆက်ရွေးလို့ရပါတယ်။” |
-| ၂၃–၄၂ စက္ကန့် | Admin Appointments → Filter → [AppointmentController.php](app/Http/Controllers/Admin/AppointmentController.php), [filter-results.js](public/js/filter-results.js) | “Controller က filter နဲ့ကိုက်တဲ့ booking တွေကို ရှာပြီး ပြီးဆုံး၊ ငွေရှင်းပြီးတဲ့ booking တွေရဲ့ငွေကို ပေါင်းတွက်ပါတယ်။ AJAX `fetch()` နဲ့ ရလဒ်ကို page reload မလုပ်ဘဲ ပြောင်းပေးပါတယ်။” |
-| ၄၂–၆၀ စက္ကန့် | Admin Pets → Customer history → [Customer Blade](resources/views/admin/customers/show.blade.php), [Layout](resources/views/layouts/app.blade.php) | “Admin က pet ပုံနဲ့ customer ရဲ့ booking history ကို ကြည့်လို့ရပါတယ်။ Blade က data ကို page မှာ ပြပြီး Bootstrap နဲ့ custom CSS က layout နဲ့ ပုံစံကို ထိန်းပါတယ်။” |
